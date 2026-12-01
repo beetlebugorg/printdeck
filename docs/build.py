@@ -478,7 +478,7 @@ svg.d .dot { fill: #3b3b3b; }
 svg.d .dot.acc { fill: #e8762b; }
 svg.d .nofill { fill: none; }
 
-@media (max-width: 640px) { .bb-switch summary span, .bb-sep { display: none; } .bb-logo { font-size: 18px; } }
+@media (max-width: 640px) { .bb-switch summary span:not(.bb-caret), .bb-sep { display: none; } .bb-logo { font-size: 18px; } }
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .side { position: static; max-height: none; padding: 8px 0 0; display: none; border-bottom: 2px solid var(--line-strong); }
@@ -600,23 +600,23 @@ def page(path, section, title, lede, body, description=None, wide=False, toc=Tru
 <input type="checkbox" id="menu">
 <header class="bb-top"><div class="bb-wrap">
   <details class="bb-switch">
-    <summary aria-label="beetlebug projects"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg><span>beetlebug</span></summary>
+    <summary aria-label="beetlebug projects"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg><span>beetlebug</span><span class="bb-caret">▾</span></summary>
     <div class="bb-menu" role="menu">
-      <a href="https://beetlebug.org/">beetlebug.org</a>
+      <a class="bb-home" href="https://beetlebug.org/"><span class="bb-glyph"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg></span><span class="bb-name">beetlebug.org</span><small>All projects and builds</small></a>
       <p>Toolkit</p>
-      <a href="https://beetlebug.org/ztcl/">ztcl <small>Tcl in Zig</small></a>
-      <a href="https://beetlebug.org/ztk/">ztk <small>Tk in Zig</small></a>
+      <a href="https://beetlebug.org/ztcl/"><span class="bb-glyph">tcl</span><span class="bb-name">ztcl</span><small>Tcl in Zig</small></a>
+      <a href="https://beetlebug.org/ztk/"><span class="bb-glyph">tk</span><span class="bb-name">ztk</span><small>Tk in Zig</small></a>
       <p>Printing</p>
-      <a href="https://zslice.beetlebug.org/">zslice <small>FDM slicer in Zig</small></a>
-      <a href="https://beetlebug.org/printdeck/" aria-current="page">printdeck <small>Klipper touch deck</small></a>
-      <a href="https://printdeck.beetlebug.org/">printdeck cloud <small>Prints from anywhere</small></a>
+      <a href="https://zslice.beetlebug.org/docs.html"><span class="bb-glyph">zs</span><span class="bb-name">zslice</span><small>FDM slicer in Zig</small></a>
+      <a href="https://beetlebug.org/printdeck/" aria-current="page"><span class="bb-glyph">pd</span><span class="bb-name">printdeck</span><small>Klipper touch deck</small></a>
+      <a href="https://printdeck.beetlebug.org/"><span class="bb-glyph">pd</span><span class="bb-name">printdeck cloud</span><small>Prints from anywhere</small></a>
       <p>Marine</p>
-      <a href="https://beetlebug.org/lookout-marine/">lookout marine <small>ENC chartplotter</small></a>
+      <a href="https://beetlebug.org/lookout-marine/"><span class="bb-glyph">lm</span><span class="bb-name">lookout marine</span><small>ENC chartplotter</small></a>
     </div>
   </details>
   <span class="bb-sep">/</span>
   <a class="bb-logo" href="{root}"><span class="bb-glyph">pd</span>printdeck</a>
-  <nav class="bb-links" aria-label="Site"><label class="menu-btn bb-keep" for="menu">Contents</label><a href="{PROJECT}">Project page</a><a href="{REPO}">GitHub</a><a href="{REPO}/releases/latest">Download</a><a class="bb-sib" href="https://zslice.beetlebug.org/">zslice</a><a class="bb-sib" href="https://printdeck.beetlebug.org/">cloud</a><button class="bb-theme" type="button"></button></nav>
+  <nav class="bb-links" aria-label="Site"><label class="menu-btn bb-keep" for="menu">Contents</label><a href="{PROJECT}">Project page</a><a href="{REPO}">GitHub</a><a href="{REPO}/releases/latest">Download</a><a class="bb-sib" href="https://zslice.beetlebug.org/docs.html">zslice</a><a class="bb-sib" href="https://printdeck.beetlebug.org/">cloud</a><button class="bb-theme" type="button"></button></nav>
 </div></header>
 <div class="layout">
 <aside class="side"><nav>{nav_html(path, root, wide)}</nav></aside>
