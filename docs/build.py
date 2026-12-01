@@ -296,8 +296,8 @@ code, pre, kbd { font-family: var(--mono); }
 code { font-size: .92em; background: var(--bg-soft); padding: 0 .25em; border-radius: 0; }
 pre { background: var(--bg-soft); border-left: 4px solid var(--line-strong); padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
 pre code { background: none; padding: 0; font-size: inherit; }
-h1, h2, h3, h4 { font-family: var(--mono); letter-spacing: .02em; line-height: 1.2; }
-h1 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; text-transform: uppercase; }
+h1, h2, h3, h4 { font-family: var(--head); letter-spacing: 0; line-height: 1.2; }
+h1 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; }
 h2 { font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--text); }
 h3 { font-size: 16px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); }
 h4 { font-size: 14px; margin: 20px 0 6px; }
@@ -318,7 +318,7 @@ td.n { text-align: right; white-space: nowrap; }
 
 #menu { display: none; }
 /* The contents button of the header, shown on a phone */
-.menu-btn { display: none; font: 600 13px var(--mono); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
+.menu-btn { display: none; font: 600 13px var(--head); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
 
 /* The sidebar and the page */
 .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1260px; margin: 0 auto; padding: 0 16px; }
@@ -343,7 +343,7 @@ footer { border-top: 3px solid var(--text); margin-top: 24px; padding: 18px 16px
 footer a { color: inherit; }
 
 /* Buttons, chips, stats */
-.btn { display: inline-block; font: 600 13px var(--mono); color: var(--text); border: 2px solid var(--text); border-radius: 0; padding: 6px 14px;
+.btn { display: inline-block; font: 600 14px var(--head); color: var(--text); border: 2px solid var(--text); border-radius: 0; padding: 6px 14px;
   text-decoration: none; margin: 0 8px 8px 0; background: var(--bg); }
 .btn:hover { background: var(--bg-soft); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -478,6 +478,7 @@ svg.d .dot { fill: #3b3b3b; }
 svg.d .dot.acc { fill: #e8762b; }
 svg.d .nofill { fill: none; }
 
+@media (max-width: 640px) { .bb-switch summary span, .bb-sep { display: none; } .bb-logo { font-size: 18px; } }
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .side { position: static; max-height: none; padding: 8px 0 0; display: none; border-bottom: 2px solid var(--line-strong); }
