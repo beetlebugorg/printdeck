@@ -1,86 +1,85 @@
 /* The share page: one column like a job ticket. The camera first, then the amber LCD readout,
    then the details and the time lapse. */
-:root { --live: #1f9d55; --lcd-cell: #2a211a; --digits: "Share Tech Mono", "IBM Plex Mono", ui-monospace, monospace; }
+:root { --live: #1f9d55; --lcd-cell: #2a211a; --digits: var(--mono); }
 @media (prefers-color-scheme: dark) { :root { --live: #3ccf7a; --lcd-cell: #1a120c; } }
 body { padding-block: 20px 40px; }
 .wrap { gap: 14px; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 "Archivo", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; background: var(--cap); border: 1px solid var(--seam); }
-.pill b { width: 8px; height: 8px; border-radius: 50%; background: var(--live); animation: pulse 2s infinite; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 0; background: var(--cap); border: 1px solid var(--seam); }
+.pill b { width: 8px; height: 8px; border-radius: 0; background: var(--live); animation: pulse 2s infinite; }
 .pill.still b { background: var(--orange); animation: none; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes pulse { 0% { } 70% { } 100% { } }
 @media (prefers-reduced-motion: reduce) { .pill b { animation: none; } }
 .title p { margin: 6px 0 0; color: var(--ink-dim); }
 .title .inproj a { font-weight: 600; }
 .linkrow { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
-.linkrow button { min-height: 44px; padding: 0 18px; border-radius: 999px; font: 700 15px/1 "Archivo", sans-serif; color: var(--ink); background: var(--cap); border: 1px solid var(--seam); cursor: pointer; }
+.linkrow button { min-height: 44px; padding: 0 18px; border-radius: 0; font: 700 15px/1 var(--sans); color: var(--ink); background: var(--cap); border: 1px solid var(--seam); cursor: pointer; }
 .linkrow button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .linkrow span { color: var(--ink-dim); font-size: 14px; overflow-wrap: anywhere; }
-.done-banner { background: var(--plate); border: 1px solid var(--seam); border-radius: 14px; padding: 18px; display: grid; gap: 4px; }
-.done-banner strong, .ready-banner strong { font: 800 26px/1.1 "Archivo", sans-serif; font-stretch: 85%; }
+.done-banner { background: var(--plate); border: 1px solid var(--seam); border-radius: 0; padding: 18px; display: grid; gap: 4px; }
+.done-banner strong, .ready-banner strong { font: 800 26px/1.1 var(--sans); }
 .done-banner span { color: var(--ink-dim); }
-.ready-banner { background: var(--orange); color: var(--on-orange); border-radius: 14px; padding: 18px; display: grid; gap: 4px; }
+.ready-banner { background: var(--orange); color: var(--on-orange); border-radius: 0; padding: 18px; display: grid; gap: 4px; }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.photos a { display: block; border-radius: 8px; overflow: hidden; background: #000; aspect-ratio: 1; }
+.photos a { display: block; border-radius: 0; overflow: hidden; background: #000; aspect-ratio: 1; }
 .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .owner { display: grid; gap: 10px; }
 .owner p { margin: 0; }
-.owner .lab { font: 600 12px/1 "Archivo", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
-.owner textarea { font: 400 16px/1.4 "Archivo", sans-serif; color: var(--ink); background: var(--cap); border: 1px solid var(--seam); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+.owner .lab { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+.owner textarea { font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--cap); border: 1px solid var(--seam); border-radius: 0; padding: 10px 12px; resize: vertical; }
 .owner .file { display: flex; }
 .owner .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.owner .file span, .owner button { flex: 1; min-height: 48px; display: grid; place-items: center; border-radius: 12px; font: 700 16px/1 "Archivo", sans-serif; cursor: pointer; }
+.owner .file span, .owner button { flex: 1; min-height: 48px; display: grid; place-items: center; border-radius: 0; font: 700 16px/1 var(--sans); cursor: pointer; }
 .owner .file span { background: var(--cap); border: 1px solid var(--seam); color: var(--ink); }
 .owner .file input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
 .owner button { background: var(--orange); color: var(--on-orange); border: none; }
 .owner button[aria-pressed="true"] { background: var(--cap); color: var(--ink); border: 1px solid var(--seam); }
-.cam { background: var(--lcd); border-radius: 14px; padding: 10px; }
-.cam figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: #000; }
+.cam { background: var(--lcd); border-radius: 0; padding: 10px; }
+.cam figure { margin: 0; position: relative; border-radius: 0; overflow: hidden; background: #000; }
 .cam img { width: 100%; display: block; }
-.cam .tag { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; align-items: center; font: 500 11px/1 "IBM Plex Mono", monospace; color: #f3f1ec; background: rgba(0,0,0,.62); padding: 7px 9px; border-radius: 6px; }
-.cam .tag b { width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; }
+.cam .tag { position: absolute; left: 10px; top: 10px; display: flex; gap: 8px; align-items: center; font: 500 11px/1 var(--mono); color: #f3f1ec; background: rgba(0,0,0,.62); padding: 7px 9px; border-radius: 0; }
+.cam .tag b { width: 7px; height: 7px; border-radius: 0; background: #ff3b30; }
 .cam .views { display: flex; gap: 8px; padding-top: 10px; flex-wrap: wrap; }
 .cam .views:empty { display: none; }
-.cam .views button { flex: 1 1 140px; min-height: 44px; font: 600 13px/1 "Archivo", sans-serif; color: var(--lcd-dim); background: var(--lcd-cell); border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+.cam .views button { flex: 1 1 140px; min-height: 44px; font: 600 13px/1 var(--sans); color: var(--lcd-dim); background: var(--lcd-cell); border: 1px solid transparent; border-radius: 0; cursor: pointer; }
 .cam .views button[aria-pressed="true"] { color: var(--lcd-ink); border-color: var(--lcd-ink); }
 .lcd { display: grid; gap: 14px; padding: 18px; }
 .lcd .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .lcd .cell { min-width: 0; }
-.lcd .lab { font: 600 11px/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--lcd-dim); }
+.lcd .lab { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lcd-dim); }
 .lcd .big { font: 400 clamp(30px, 8vw, 50px)/1 var(--digits); margin-top: 8px; font-variant-numeric: tabular-nums; }
-.lcd .sub { font: 400 13px/1.3 "IBM Plex Mono", monospace; color: var(--lcd-dim); margin-top: 6px; }
-.bar { height: 14px; border-radius: 4px; background: var(--lcd-cell); overflow: hidden; position: relative; }
+.lcd .sub { font: 400 13px/1.3 var(--mono); color: var(--lcd-dim); margin-top: 6px; }
+.bar { height: 14px; border-radius: 0; background: var(--lcd-cell); overflow: hidden; position: relative; }
 .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(90deg, var(--lcd-ink) 0 6px, transparent 6px 8px); transition: width .6s; }
-.barlab { display: flex; justify-content: space-between; gap: 12px; font: 400 12px/1.3 "IBM Plex Mono", monospace; color: var(--lcd-dim); }
+.barlab { display: flex; justify-content: space-between; gap: 12px; font: 400 12px/1.3 var(--mono); color: var(--lcd-dim); }
 @media (max-width: 520px) { .lcd .row { grid-template-columns: 1fr 1fr; } .lcd .row .cell:first-child { grid-column: 1 / -1; } }
-.card { background: var(--plate); border: 1px solid var(--seam); border-radius: 14px; padding: 16px 18px; }
-.card h2 { margin: 0 0 12px; font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.card { background: var(--plate); border: 1px solid var(--seam); border-radius: 0; padding: 16px 18px; }
+.card h2 { margin: 0 0 12px; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
 .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--seam); min-width: 0; }
 .facts dt { color: var(--ink-dim); }
-.facts dd { margin: 0; font: 500 14px/1.5 "IBM Plex Mono", monospace; text-align: right; }
+.facts dd { margin: 0; font: 500 14px/1.5 var(--mono); text-align: right; }
 @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
 .lapse-hero figure { min-height: 180px; display: grid; place-items: center; }
 .lapse-hero canvas, .lapse-hero video { width: 100%; height: auto; display: block; }
-.lapse-hero .lapse-wait { position: absolute; inset: auto 12px 12px; margin: 0; font: 500 12px/1.3 "IBM Plex Mono", monospace; color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 6px; }
+.lapse-hero .lapse-wait { position: absolute; inset: auto 12px 12px; margin: 0; font: 500 12px/1.3 var(--mono); color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 0; }
 footer { display: grid; gap: 4px; }
-.moveline { font: 500 13px/1.3 "IBM Plex Mono", monospace; color: var(--lcd-dim); text-transform: uppercase; letter-spacing: .04em; }
-.roll { display: flex; align-items: center; gap: 10px; font: 500 13px/1 "IBM Plex Mono", monospace; color: var(--lcd-dim); text-transform: uppercase; }
-.roll i { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--lcd-dim); flex: none; }
-.roll .seg { width: 64px; height: 8px; background: var(--lcd-cell); border-radius: 2px; overflow: hidden; flex: none; }
+.moveline { font: 500 13px/1.3 var(--mono); color: var(--lcd-dim); text-transform: uppercase; letter-spacing: .04em; }
+.roll { display: flex; align-items: center; gap: 10px; font: 500 13px/1 var(--mono); color: var(--lcd-dim); text-transform: uppercase; }
+.roll i { width: 18px; height: 18px; border-radius: 0; border: 3px solid var(--lcd-dim); flex: none; }
+.roll .seg { width: 64px; height: 8px; background: var(--lcd-cell); border-radius: 0; overflow: hidden; flex: none; }
 .roll .seg b { display: block; height: 100%; background: var(--lcd-ink); }
-.model-row { background: var(--lcd); border-radius: 14px; padding: 10px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 10px; }
-.model-row figure { margin: 0; background: #000; border-radius: 8px; overflow: hidden; display: grid; place-items: center; position: relative; }
+.model-row { background: var(--lcd); border-radius: 0; padding: 10px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 10px; }
+.model-row figure { margin: 0; background: #000; border-radius: 0; overflow: hidden; display: grid; place-items: center; position: relative; }
 .model-row img { width: 100%; height: auto; display: block; }
-.model-row figcaption { position: absolute; left: 8px; top: 8px; font: 500 11px/1 "IBM Plex Mono", monospace; color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 6px; }
+.model-row figcaption { position: absolute; left: 8px; top: 8px; font: 500 11px/1 var(--mono); color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 0; }
 .vchart { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; min-height: 160px; }
 .vchart canvas { width: 100%; height: 100%; min-height: 120px; display: block; }
-.vchart .nums { display: grid; gap: 4px; font: 500 11px/1.2 "IBM Plex Mono", monospace; color: var(--lcd-dim); }
+.vchart .nums { display: grid; gap: 4px; font: 500 11px/1.2 var(--mono); color: var(--lcd-dim); }
 .vchart .nums span:first-child { font: 400 18px/1 var(--digits); color: var(--lcd-ink); }
 .fil-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-.fil-head i { width: 44px; height: 44px; border-radius: 50%; flex: none; border: 1px solid var(--seam); box-shadow: inset 0 0 0 9px var(--plate), inset 0 0 0 10px var(--seam); }
+.fil-head i { width: 44px; height: 44px; border-radius: 0; flex: none; border: 1px solid var(--seam); }
 .fil-head div { display: grid; gap: 4px; min-width: 0; }
-.fil-head strong { font: 800 22px/1.1 "Archivo", sans-serif; font-stretch: 85%; }
+.fil-head strong { font: 800 22px/1.1 var(--sans); }
 .fil-head span { color: var(--ink-dim); }
 
 /* A file name with no spaces, for example of a resin slicer, breaks anywhere: the page stays as wide
@@ -88,21 +87,21 @@ footer { display: grid; gap: 4px; }
 #job, .facts dd { overflow-wrap: anywhere; }
 
 /* The 3D view of a resin part: a key over the picture, and a view over the whole page. */
-.part-open { position: absolute; right: 8px; bottom: 8px; font: 600 13px/1 "Archivo", sans-serif; padding: 9px 12px; border-radius: 8px;
+.part-open { position: absolute; right: 8px; bottom: 8px; font: 600 13px/1 var(--sans); padding: 9px 12px; border-radius: 0;
   border: 1px solid var(--orange); background: rgba(0,0,0,.66); color: #f3f1ec; cursor: pointer; }
 .part-modal { position: fixed; inset: 0; z-index: 50; background: radial-gradient(ellipse at 50% 30%, #2b2c2a, #0c0c0b 75%); }
 .part-modal[hidden] { display: none; }
 .part-view { position: absolute; inset: 0; touch-action: none; }
 .part-view canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-.part-hint { position: absolute; left: 16px; bottom: 12px; margin: 0; font: 12px/1.3 "IBM Plex Mono", monospace; color: #c2bcb0; }
-.part-close { position: absolute; right: 16px; top: 16px; font: 600 15px/1 "Archivo", sans-serif; padding: 11px 16px; border-radius: 10px;
+.part-hint { position: absolute; left: 16px; bottom: 12px; margin: 0; font: 12px/1.3 var(--mono); color: #c2bcb0; }
+.part-close { position: absolute; right: 16px; top: 16px; font: 600 15px/1 var(--sans); padding: 11px 16px; border-radius: 0;
   border: 0; background: #f3f1ec; color: #121212; cursor: pointer; }
 
 /* The cycle of one layer of a resin print. */
-.cycle-card canvas { display: block; width: 100%; height: 280px; background: #0f0f0e; border-radius: 10px; }
+.cycle-card canvas { display: block; width: 100%; height: 280px; background: #0f0f0e; border-radius: 0; }
 .cycle-card .row { margin-top: 10px; }
 .cycle-facts-head { margin-top: 18px; }
-.part-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font: 600 15px/1.3 "Archivo", sans-serif; color: #f3f1ec; }
+.part-wait { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font: 600 15px/1.3 var(--sans); color: #f3f1ec; }
 
 /* The model and the numbers of the print: side by side on a wide screen. On a narrow screen the
    numbers come first, and the model is not taller than a part of the screen. */
@@ -166,9 +165,8 @@ footer { display: grid; gap: 4px; }
 /* The 3D view in the shape of the frames of the time lapse, and its key. */
 .gview { display: grid; place-items: center; overflow: hidden; }
 .gview .gv-stage { width: 100%; height: 100%; }
-.gv-viewkey { position: absolute; right: 8px; bottom: 8px; z-index: 2; font: 600 12px/1 "Archivo", sans-serif; padding: 8px 10px;
-  border-radius: 8px; border: 1px solid #ff7a1a; background: rgba(0,0,0,.66); color: #f3f1ec; cursor: pointer; min-height: 0; }
+.gv-viewkey { position: absolute; right: 8px; bottom: 8px; z-index: 2; font: 600 12px/1 var(--sans); padding: 8px 10px;
+  border-radius: 0; border: 1px solid #ff7a1a; background: rgba(0,0,0,.66); color: #f3f1ec; cursor: pointer; min-height: 0; }
 
 /* The header links to the project, as on the pages of the projects. */
-a.brand { color: var(--ink); text-decoration: none; }
 .back { display: inline-block; font-size: 14px; margin-bottom: 8px; }

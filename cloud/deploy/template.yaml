@@ -212,7 +212,7 @@ Resources:
         SecurityHeadersConfig:
           ContentSecurityPolicy:
             Override: true
-            ContentSecurityPolicy: !Sub "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://${DataBucket.RegionalDomainName}; media-src 'self' https://${DataBucket.RegionalDomainName}; connect-src 'self' https://${DataBucket.RegionalDomainName}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+            ContentSecurityPolicy: !Sub "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://${DataBucket.RegionalDomainName}; media-src 'self' https://${DataBucket.RegionalDomainName}; connect-src 'self' https://${DataBucket.RegionalDomainName}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
           ReferrerPolicy: { Override: true, ReferrerPolicy: no-referrer }
           StrictTransportSecurity: { Override: true, AccessControlMaxAgeSec: 31536000, IncludeSubdomains: false }
           ContentTypeOptions: { Override: true }

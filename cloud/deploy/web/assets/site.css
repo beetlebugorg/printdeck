@@ -1,44 +1,33 @@
 /* The pages of the Printdeck cloud service. The colors are the day and night colors of the deck. */
 :root {
-  --chassis: #d3d0c8; --plate: #e6e3dc; --cap: #f3f1ec; --seam: #a9a59c;
-  --ink: #171717; --ink-dim: #4a4742; --orange: #ff5a1f; --on-orange: #121212;
-  --lcd: #1b1c1a; --lcd-ink: #ff7a30; --lcd-dim: #c27a48; --link: #a33208;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --chassis: #121211; --plate: #1c1c1a; --cap: #292825; --seam: #34332f;
-    --ink: #eee9df; --ink-dim: #c2bcb0; --orange: #ff7a3a; --on-orange: #0e0e0d;
-    --lcd: #080808; --lcd-ink: #ff8c4a; --lcd-dim: #d98a55; --link: #ff9a66;
-    color-scheme: dark;
-  }
+  --chassis: var(--bg); --plate: var(--surface); --cap: var(--bg-soft); --seam: var(--line-strong);
+  --ink: var(--text); --ink-dim: var(--text-2); --orange: var(--accent); --on-orange: var(--accent-ink);
+  --link: var(--accent);
+  --lcd: #1b1c1a; --lcd-ink: #ff7a30; --lcd-dim: #c27a48;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
   margin: 0; background: var(--chassis); color: var(--ink);
-  font: 400 16px/1.5 "Archivo", "Helvetica Neue", Arial, sans-serif;
-  padding: 24px 16px 40px;
+  font: 400 16px/1.5 var(--sans);
+  padding: 0 0 40px;
 }
 a { color: var(--link); }
 /* One width for all the pages; the short forms (sign in, the owner passkey, an invite) are
    narrower, so their fields stay short. */
-.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 0; display: grid; gap: 18px; }
 .wrap:has(#vSignIn:not([hidden])), .wrap:has(#vOwner:not([hidden])), .wrap:has(#vJoin:not([hidden])) { max-width: 640px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-.brand i { width: 22px; height: 22px; border-radius: 6px; background: var(--orange); display: inline-grid; place-items: center; }
-.brand i::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on-orange); }
-h1 { margin: 0; font-size: clamp(30px, 8vw, 42px); line-height: 1.05; font-weight: 800; font-stretch: 85%; }
+h1 { margin: 0; font-size: clamp(30px, 8vw, 42px); line-height: 1.05; font-weight: 800; }
 .dim { color: var(--ink-dim); }
-.lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 14px; padding: 14px 16px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; }
+.lcd { background: var(--lcd); color: var(--lcd-ink); border-radius: 0; padding: 14px 16px; font-family: var(--mono); font-size: 14px; }
 footer { color: var(--ink-dim); font-size: 13px; border-top: 1px solid var(--seam); padding-top: 12px; }
 /* The privacy policy (privacy.html), from Markdown. */
 .doc { max-width: 760px; gap: 12px; }
-.doc h2 { margin: 18px 0 0; font-size: 24px; line-height: 1.15; font-weight: 800; font-stretch: 90%; }
+.doc h2 { margin: 18px 0 0; font-size: 24px; line-height: 1.15; font-weight: 800; }
 .doc h3 { margin: 10px 0 0; font-size: 18px; }
 .doc p, .doc ul { margin: 0; }
 .doc ul { padding-left: 22px; }
 .doc li + li { margin-top: 4px; }
-.doc code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14px; }
+.doc code { font-family: var(--mono); font-size: 14px; }
 .doc table { border-collapse: collapse; width: 100%; font-size: 15px; }
 .doc th, .doc td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-top: 1px solid var(--seam); }
