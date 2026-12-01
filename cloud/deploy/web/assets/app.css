@@ -2,10 +2,8 @@
    The spaces come from one scale: 4, 8, 12, 16, 24 and 32 px. */
 :root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; }
 .wrap { gap: var(--s5); }
-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.brand { color: var(--ink); text-decoration: none; }
 .who { font-size: 14px; color: var(--ink-dim); }
-h2 { margin: 0; font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+h2 { margin: 0; font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
 .view { display: grid; gap: var(--s4); }
 /* A heading of a section has more space above it than below it. */
 .view > h2.section { margin: var(--s4) 0 calc(var(--s2) - var(--s4)); }
@@ -16,10 +14,10 @@ h2 { margin: 0; font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .14em; t
 .msg:empty { display: none; }
 .msg.err { color: #b3261e; }
 @media (prefers-color-scheme: dark) { .msg.err { color: #ff8a80; } }
-.card { background: var(--plate); border: 1px solid var(--seam); border-radius: 14px; padding: var(--s4); display: grid; gap: var(--s3); }
+.card { background: var(--plate); border: 1px solid var(--seam); border-radius: 0; padding: var(--s4); display: grid; gap: var(--s3); }
 @media (min-width: 600px) { .card { padding: var(--s5); } }
 .cards-stack { display: grid; gap: var(--s4); }
-button, .file span { min-height: 44px; padding: 0 18px; border-radius: 12px; font: 700 15px/1 "Archivo", sans-serif; color: var(--ink);
+button, .file span { min-height: 44px; padding: 0 18px; border-radius: 0; font: 700 15px/1 var(--sans); color: var(--ink);
   background: var(--cap); border: 1px solid var(--seam); cursor: pointer; display: inline-grid; place-items: center; }
 button.primary { background: var(--orange); color: var(--on-orange); border: none; min-height: 52px; font-size: 17px; }
 button.link { background: none; border: none; min-height: 0; padding: 0; color: var(--link); font-weight: 600; text-decoration: underline; }
@@ -27,8 +25,8 @@ button[aria-pressed="true"] { background: var(--orange); color: var(--on-orange)
 button:disabled { opacity: .5; cursor: default; }
 button:focus-visible, input:focus-visible, .file input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
 .field { display: grid; gap: var(--s2); font-size: 14px; color: var(--ink-dim); }
-input:not([type]), input[type="text"] { font: 400 16px/1.4 "Archivo", sans-serif; color: var(--ink); background: var(--cap);
-  border: 1px solid var(--seam); border-radius: 10px; padding: 10px 12px; min-height: 44px; width: 100%; }
+input:not([type]), input[type="text"] { font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--cap);
+  border: 1px solid var(--seam); border-radius: 0; padding: 10px 12px; min-height: 44px; width: 100%; }
 .row { display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; }
 .row input { flex: 1 1 180px; width: auto; }
 .file { display: flex; }
@@ -38,9 +36,9 @@ input:not([type]), input[type="text"] { font: 400 16px/1.4 "Archivo", sans-serif
 .known[hidden] { display: none; }
 .known p { margin: 0; }
 .knownlist { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.knownlist button { min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; }
-.linkbox { display: grid; gap: var(--s3); background: var(--lcd); color: var(--lcd-ink); border-radius: 10px; padding: var(--s4); }
-.linkbox code { font: 500 13px/1.4 "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+.knownlist button { min-height: 36px; padding: 0 14px; border-radius: 0; font-size: 14px; }
+.linkbox { display: grid; gap: var(--s3); background: var(--lcd); color: var(--lcd-ink); border-radius: 0; padding: var(--s4); }
+.linkbox code { font: 500 13px/1.4 var(--mono); overflow-wrap: anywhere; }
 .linkbox button { background: var(--cap); }
 .back { font-size: 14px; }
 /* The home page: the projects as tiles, the newest first, and the printers and the account below. */
@@ -50,14 +48,14 @@ input:not([type]), input[type="text"] { font: 400 16px/1.4 "Archivo", sans-serif
 .homehead p:empty { display: none; }
 .ptiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3); }
 @media (min-width: 600px) { .ptiles { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s4); } }
-.ptile { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 14px;
+.ptile { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 0;
   overflow: hidden; color: var(--ink); text-decoration: none; }
 .ptile:hover { border-color: var(--orange); }
 .ptile img, .ptile .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--lcd); display: block; }
 .ptile div { display: grid; gap: var(--s1); padding: var(--s3); align-content: start; }
 @media (min-width: 600px) { .ptile div { padding: var(--s3) var(--s4) var(--s4); } }
 .ptile .note { margin: 0; }
-.ptile strong { font: 800 18px/1.15 "Archivo", sans-serif; font-stretch: 85%; overflow-wrap: anywhere; }
+.ptile strong { font: 800 18px/1.15 var(--sans); overflow-wrap: anywhere; }
 .ptile .note { font-size: 14px; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ptile span { color: var(--ink-dim); font-size: 13px; }
 .intro { display: grid; gap: var(--s3); max-width: 760px; }
@@ -76,18 +74,18 @@ input:not([type]), input[type="text"] { font: 400 16px/1.4 "Archivo", sans-serif
 .members li { display: flex; justify-content: space-between; gap: var(--s3); align-items: center; padding: var(--s3) 0; border-top: 1px solid var(--seam); }
 .members li span { color: var(--ink-dim); font-size: 14px; }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
-.photos figure { margin: 0; position: relative; border-radius: 8px; overflow: hidden; background: #000; aspect-ratio: 1; }
+.photos figure { margin: 0; position: relative; border-radius: 0; overflow: hidden; background: #000; aspect-ratio: 1; }
 .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.photos figcaption { position: absolute; left: 6px; bottom: 6px; font: 500 11px/1 "IBM Plex Mono", monospace; color: #f3f1ec;
-  background: rgba(0,0,0,.62); padding: 4px 6px; border-radius: 5px; }
+.photos figcaption { position: absolute; left: 6px; bottom: 6px; font: 500 11px/1 var(--mono); color: #f3f1ec;
+  background: rgba(0,0,0,.62); padding: 4px 6px; border-radius: 0; }
 .photos .rm { position: absolute; right: 6px; top: 6px; min-height: 30px; padding: 0 10px; font-size: 12px; background: rgba(0,0,0,.62);
   color: #f3f1ec; border: none; }
 .photos .mv { position: absolute; left: 6px; top: 6px; max-width: calc(100% - 90px); min-height: 30px; padding: 0 6px;
-  font-size: 12px; background: rgba(0,0,0,.62); color: #f3f1ec; border: none; border-radius: 6px; }
+  font-size: 12px; background: rgba(0,0,0,.62); color: #f3f1ec; border: none; border-radius: 0; }
 .photos .mv option { color: initial; background: initial; }
 /* The prints of a project: a tile each, which opens the page of the print. */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 40vw), 1fr)); gap: var(--s3); }
-.tile { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 14px;
+.tile { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 0;
   overflow: hidden; color: var(--ink); text-decoration: none; }
 .tile:hover { border-color: var(--orange); }
 .tile:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
@@ -95,24 +93,24 @@ input:not([type]), input[type="text"] { font: 400 16px/1.4 "Archivo", sans-serif
 .tile .pic { background: var(--lcd); position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
 .tile .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .tile .badges { position: absolute; left: var(--s2); top: var(--s2); right: var(--s2); display: flex; gap: var(--s1); flex-wrap: wrap; }
-.tile .badges span { font: 500 11px/1 "IBM Plex Mono", monospace; color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 6px; }
+.tile .badges span { font: 500 11px/1 var(--mono); color: #f3f1ec; background: rgba(0,0,0,.62); padding: 6px 8px; border-radius: 0; }
 .tile .badges .fail { background: #b3261e; }
 .tile .badges .live { background: var(--orange); color: var(--on-orange); }
 #live:empty { display: none; }
 .tile .bar { height: 8px; }
 .tile .body { padding: var(--s3); display: grid; gap: var(--s2); align-content: start; border-top: 1px solid var(--seam); }
-.tile strong { font: 800 18px/1.15 "Archivo", sans-serif; font-stretch: 85%; overflow-wrap: anywhere; }
-.tile .tfacts { display: grid; gap: 2px; font: 500 12px/1.5 "IBM Plex Mono", monospace; color: var(--ink-dim); }
+.tile strong { font: 800 18px/1.15 var(--sans); overflow-wrap: anywhere; }
+.tile .tfacts { display: grid; gap: 2px; font: 500 12px/1.5 var(--mono); color: var(--ink-dim); }
 /* The numbers of a project, in the readout of the share page. */
 .stats .big { font-size: clamp(26px, 7vw, 40px); }
 .phead { display: grid; gap: var(--s2); }
 .phead h1 { margin-bottom: var(--s1); }
 /* The player of a time lapse. */
 .player { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s1) 0; }
-.player button { min-height: 44px; min-width: 88px; font: 600 14px/1 "Archivo", sans-serif; color: var(--lcd-ink); background: var(--lcd-cell);
-  border: 1px solid var(--lcd-dim); border-radius: 8px; }
+.player button { min-height: 44px; min-width: 88px; font: 600 14px/1 var(--sans); color: var(--lcd-ink); background: var(--lcd-cell);
+  border: 1px solid var(--lcd-dim); border-radius: 0; }
 .player input { flex: 1; min-width: 0; accent-color: var(--lcd-ink); min-height: 44px; }
-.player span { font: 500 12px/1 "IBM Plex Mono", monospace; color: var(--lcd-dim); min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+.player span { font: 500 12px/1 var(--mono); color: var(--lcd-dim); min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
 .note { white-space: pre-wrap; }
 .card h2 { margin: 0; }
 .title h1 { overflow-wrap: anywhere; }
@@ -134,22 +132,22 @@ footer { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(
 .model-row:has(#chartBox[hidden]) { grid-template-columns: minmax(0, 1fr); }
 /* The row of the printers of a project, over its prints. */
 .chips { display: flex; gap: var(--s2); flex-wrap: wrap; }
-.chips button { min-height: 36px; padding: 0 var(--s4); border-radius: 999px; font-size: 14px; }
+.chips button { min-height: 36px; padding: 0 var(--s4); border-radius: 0; font-size: 14px; }
 
 /* The printer page: the 3D view of the printer, and the picture of a print over its bed. */
-.view3d { position: relative; height: min(70vh, 560px); margin: var(--s3) 0 var(--s2); border-radius: 14px; overflow: hidden;
+.view3d { position: relative; height: min(70vh, 560px); margin: var(--s3) 0 var(--s2); border-radius: 0; overflow: hidden;
   background: radial-gradient(ellipse at 50% 35%, var(--cap), var(--plate) 70%); border: 1px solid var(--seam); touch-action: none; }
 .view3d canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .view3d canvas:active { cursor: grabbing; }
 .view3d-pic { position: absolute; width: clamp(88px, 22%, 160px); aspect-ratio: 4 / 3; object-fit: contain; transform: translate(-50%, -100%);
-  background: var(--lcd); border: 2px solid var(--orange); border-radius: 10px; pointer-events: none; box-shadow: 0 6px 18px rgb(0 0 0 / 0.3); }
+  background: var(--lcd); border: 2px solid var(--orange); border-radius: 0; pointer-events: none; }
 .credit { margin: 0 0 var(--s3); }
-.tile[aria-current="true"] { border-color: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+.tile[aria-current="true"] { border-color: var(--orange); }
 .printer-links a { font-weight: 600; }
 
 /* The layer that a resin printer cures now, over a corner of the live tile. */
 .tile .pic img.layer-pic { inset: auto var(--s2) var(--s2) auto; width: 42%; height: auto; aspect-ratio: 16 / 9; object-fit: contain;
-  background: #000; border: 1px solid var(--orange); border-radius: 6px; }
+  background: #000; border: 1px solid var(--orange); border-radius: 0; }
 
 /* Names with no spaces break anywhere, in the tiles and the titles. */
 .tile .body strong, .phead h1 { overflow-wrap: anywhere; }
@@ -160,8 +158,8 @@ footer { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(
 /* Notes, the rename and the source of a print. */
 .notes-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 .notes-text:empty { display: none; }
-.notes-card textarea { width: 100%; font: 400 16px/1.5 "Archivo", sans-serif; color: var(--ink); background: var(--cap);
-  border: 1px solid var(--seam); border-radius: 10px; padding: 10px 12px; resize: vertical; box-sizing: border-box; }
+.notes-card textarea { width: 100%; font: 400 16px/1.5 var(--sans); color: var(--ink); background: var(--cap);
+  border: 1px solid var(--seam); border-radius: 0; padding: 10px 12px; resize: vertical; box-sizing: border-box; }
 .rename { display: grid; gap: var(--s2); }
 .rename[hidden] { display: none; }
 .row-keys { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -169,8 +167,8 @@ footer { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(
 .pick-keys { margin: var(--s2) 0; }
 .pick-keys button { padding: 6px 12px; font-size: 14px; }
 .source { overflow-wrap: anywhere; }
-.source a { font-family: "IBM Plex Mono", monospace; font-size: 14px; }
-.delivered { display: inline-block; margin: 0; padding: 2px 8px; border-radius: 999px; background: #1f7a3d; color: #fff; font-weight: 700; font-size: 12px; }
+.source a { font-family: var(--mono); font-size: 14px; }
+.delivered { display: inline-block; margin: 0; padding: 2px 8px; border-radius: 0; background: #1f7a3d; color: #fff; font-weight: 700; font-size: 12px; }
 .delivered[hidden] { display: none; }
 .tile .badges .ok { background: #1f7a3d; color: #fff; }
 .tile .badges .ready, .delivered.ready { background: var(--orange); color: var(--on-orange); }
@@ -180,14 +178,14 @@ footer { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(
 .namerow button.link { font-size: 14px; }
 .namerow[hidden], .owner-keys[hidden] { display: none; }
 .view .title .owner-keys { gap: var(--s2); }
-.view .title .owner-keys button { min-height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.view .title .owner-keys button { min-height: 30px; padding: 0 12px; border-radius: 0; font-size: 13px; font-weight: 600; }
 /* The builds from GitHub: the plans on the project page, the plan page and the build page. */
 .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-.plans a { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 10px; background: var(--cap);
+.plans a { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 0; background: var(--cap);
   color: var(--ink); text-decoration: none; }
 .plans a:hover { border-color: var(--orange); }
 .plans .sub { font-size: 13px; color: var(--ink-dim); }
-.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font: 600 12px/1.4 "IBM Plex Mono", monospace; background: var(--seam); color: var(--ink); }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 0; font: 600 12px/1.4 var(--mono); background: var(--seam); color: var(--ink); }
 .tag.changed, .tag.waiting { background: var(--orange); color: var(--on-orange); }
 .tag.approved, .tag.ready { background: #1f7a3d; color: #fff; }
 .tag.rejected, .tag.failed { background: #b3261e; color: #fff; }
@@ -195,43 +193,43 @@ footer { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(
 @media (min-width: 900px) { .plan-grid { grid-template-columns: 1.1fr 1fr; align-items: start; } .plan-view { position: sticky; top: 12px; } }
 .plan-parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .plan-parts li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px;
-  border: 1px solid var(--seam); border-radius: 10px; background: var(--cap); }
+  border: 1px solid var(--seam); border-radius: 0; background: var(--cap); }
 .plan-parts li.on { border-color: var(--orange); }
-.plan-parts li.shown { box-shadow: 0 0 0 2px var(--orange) inset; }
+.plan-parts li.shown { }
 .plan-parts input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--orange); }
 .plan-parts .what { display: grid; gap: 2px; min-width: 0; }
 .plan-parts .what strong { overflow-wrap: anywhere; }
 .plan-parts .sub { font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
-.plan-parts input[type=number] { width: 64px; min-height: 40px; font: 600 16px "Archivo", sans-serif; text-align: center;
-  border: 1px solid var(--seam); border-radius: 8px; background: var(--plate); color: var(--ink); }
-.model3d { height: 340px; border-radius: 10px; background: #15161a; overflow: hidden; position: relative; }
+.plan-parts input[type=number] { width: 64px; min-height: 40px; font: 600 16px var(--sans); text-align: center;
+  border: 1px solid var(--seam); border-radius: 0; background: var(--plate); color: var(--ink); }
+.model3d { height: 340px; border-radius: 0; background: #15161a; overflow: hidden; position: relative; }
 .model3d canvas { display: block; width: 100%; height: 100%; }
 .plates { display: grid; gap: var(--s3); }
 @media (min-width: 900px) { .plates { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } }
-.plate { border: 1px solid var(--seam); border-radius: 12px; padding: 12px; display: grid; gap: 8px; background: var(--cap); }
+.plate { border: 1px solid var(--seam); border-radius: 0; padding: 12px; display: grid; gap: 8px; background: var(--cap); }
 .plate.bad { border-color: #b3261e; }
 .plate h3 { margin: 0; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .plate .sub { font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
-.plate canvas { width: 100%; aspect-ratio: 1; border-radius: 8px; background: #15161a; }
+.plate canvas { width: 100%; aspect-ratio: 1; border-radius: 0; background: #15161a; }
 .plate ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .plate li { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.plate select { min-height: 40px; font: 500 14px "Archivo", sans-serif; border-radius: 8px; border: 1px solid var(--seam);
+.plate select { min-height: 40px; font: 500 14px var(--sans); border-radius: 0; border: 1px solid var(--seam);
   background: var(--plate); color: var(--ink); padding: 0 8px; }
 .plate .warn, #plParts .warn { color: #b3261e; font-weight: 600; font-size: 14px; }
 #plParts .warn { display: block; }
 @media (prefers-color-scheme: dark) { .plate .warn, #plParts .warn { color: #ff8a80; } }
-pre.cmd { margin: 0; padding: 10px 12px; border-radius: 8px; background: #15161a; color: #f3f1ec; overflow-x: auto;
-  font: 13px "IBM Plex Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.cmd { margin: 0; padding: 10px 12px; border-radius: 0; background: #15161a; color: #f3f1ec; overflow-x: auto;
+  font: 13px var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 /* The G-code preview of a plate (viewer3d.js showGcode). */
 .gview { display: grid; gap: 10px; }
-.gv-stage { height: auto; aspect-ratio: 4 / 3; max-height: min(70vh, 620px); border-radius: 10px; overflow: hidden; background: #15161a; position: relative; }
+.gv-stage { height: auto; aspect-ratio: 4 / 3; max-height: min(70vh, 620px); border-radius: 0; overflow: hidden; background: #15161a; position: relative; }
 .gv-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
 .gv-controls { display: grid; gap: 8px; align-content: start; }
 /* The build page: the view with the layer slider at its side, and the controls on the right. */
 .gv-split { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
 .gv-main { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; }
 .gv-side { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0;
-  font: 600 13px "IBM Plex Mono", monospace; color: var(--ink-dim); }
+  font: 600 13px var(--mono); color: var(--ink-dim); }
 .gv-side input[type=range] { writing-mode: vertical-lr; direction: rtl; flex: 1; min-height: 0; width: 32px;
   accent-color: var(--orange); margin: 0; }
 .gv-layer-n { color: var(--ink); min-height: 1.2em; }
@@ -239,30 +237,30 @@ pre.cmd { margin: 0; padding: 10px 12px; border-radius: 8px; background: #15161a
 .gv-split .gv-keys, .gv-split .gv-legend { flex-direction: column; align-items: stretch; gap: 8px; }
 .gv-split .gv-row { grid-template-columns: 56px 1fr; }
 @media (max-width: 760px) { .gv-split { grid-template-columns: 1fr; } .gv-split .gv-keys { flex-direction: row; flex-wrap: wrap; } }
-.gv-info { font: 600 14px "IBM Plex Mono", monospace; }
+.gv-info { font: 600 14px var(--mono); }
 .gv-row { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-dim); }
 .gv-row input[type=range] { width: 100%; accent-color: var(--orange); min-height: 32px; }
 .gv-keys, .gv-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .gv-keys button { min-height: 40px; }
-.gv-keys select { min-height: 40px; border-radius: 8px; border: 1px solid var(--seam); background: var(--cap); color: var(--ink); padding: 0 8px;
-  font: 500 14px "Archivo", sans-serif; }
+.gv-keys select { min-height: 40px; border-radius: 0; border: 1px solid var(--seam); background: var(--cap); color: var(--ink); padding: 0 8px;
+  font: 500 14px var(--sans); }
 .gv-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
 .gv-check input { width: 18px; height: 18px; accent-color: var(--orange); }
-.gv-swatch { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.gv-swatch { width: 14px; height: 14px; border-radius: 0; display: inline-block; }
 /* The variants of a part on the plan page. */
 .chips.variants { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0; }
-.chip { min-height: 32px; padding: 0 12px; border-radius: 999px; font: 600 13px "Archivo", sans-serif; border: 1px solid var(--seam);
+.chip { min-height: 32px; padding: 0 12px; border-radius: 0; font: 600 13px var(--sans); border: 1px solid var(--seam);
   background: var(--plate); color: var(--ink); position: relative; }
 .chip[aria-pressed="true"] { background: var(--orange); color: var(--on-orange); border-color: var(--orange); }
-.chip.changed::after { content: ""; position: absolute; top: 3px; right: 4px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--orange); box-shadow: 0 0 0 1.5px var(--plate); }
-.chip.changed[aria-pressed="true"]::after { background: #fff; box-shadow: none; }
+.chip.changed::after { content: ""; position: absolute; top: 3px; right: 4px; width: 7px; height: 7px; border-radius: 0;
+  background: var(--orange); }
+.chip.changed[aria-pressed="true"]::after { background: #fff; }
 .plans a.more { font-weight: 700; color: var(--link); text-align: center; }
 .chips.process { margin-bottom: 4px; }
 .material { display: inline-flex; align-items: center; gap: 5px; }
-.material .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 1px rgba(127,127,127,.6); }
+.material .dot { width: 11px; height: 11px; border-radius: 0; display: inline-block; }
 /* The GitHub username of a member, in the list of the owner. */
-.members li input.github { min-height: 36px; width: 170px; font: 14px "IBM Plex Mono", monospace; padding: 0 8px; border-radius: 8px;
+.members li input.github { min-height: 36px; width: 170px; font: 14px var(--mono); padding: 0 8px; border-radius: 0;
   border: 1px solid var(--seam); background: var(--cap); color: var(--ink); }
 /* The project page: the head, the tabs, and the parts of each tab (data-on). */
 #vProject[data-tab="overview"] [data-on]:not([data-on~="overview"]),
@@ -275,14 +273,14 @@ pre.cmd { margin: 0; padding: 10px 12px; border-radius: 8px; background: #15161a
 .dhead-main p { margin: 0; }
 .dhead-side { display: grid; justify-items: end; gap: var(--s2); }
 .faces { display: flex; }
-.face { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; color: #fff;
-  font: 700 14px/1 "Archivo", sans-serif; box-shadow: 0 0 0 2px var(--chassis); margin-left: -8px; }
+.face { width: 34px; height: 34px; border-radius: 0; display: inline-grid; place-items: center; color: #fff;
+  font: 700 14px/1 var(--sans); margin-left: -8px; }
 .faces .face:first-child { margin-left: 0; }
 .face.more { background: var(--cap); color: var(--ink-dim); }
-.face.sm { width: 30px; height: 30px; font-size: 13px; margin: 0; box-shadow: none; flex: none; }
+.face.sm { width: 30px; height: 30px; font-size: 13px; margin: 0; flex: none; }
 .hchips { display: flex; gap: var(--s2); flex-wrap: wrap; justify-content: flex-end; }
-.hchip { font: 500 13px/1 "IBM Plex Mono", monospace; color: var(--ink); text-decoration: none; padding: 7px 10px;
-  border: 1px solid var(--seam); border-radius: 999px; background: var(--cap); }
+.hchip { font: 500 13px/1 var(--mono); color: var(--ink); text-decoration: none; padding: 7px 10px;
+  border: 1px solid var(--seam); border-radius: 0; background: var(--cap); }
 .hchip:hover { border-color: var(--orange); }
 .ptabs { display: flex; gap: 2px; border-bottom: 1px solid var(--seam); overflow-x: auto; scrollbar-width: none; margin-bottom: calc(var(--s1) - var(--s4) + 4px);
   position: sticky; top: 0; z-index: 20; background: var(--chassis); }
@@ -298,28 +296,28 @@ body.repo-only #pStats, body.repo-only .ov-rail, body.repo-only #pLiveCard, body
 body.repo-only #pRecentCard, body.repo-only #pFeedCard, body.repo-only [data-on="prints"],
 body.repo-only [data-on="photos"] { display: none !important; }
 body.repo-only .ov { grid-template-columns: minmax(0, 1fr); }
-.cover-card img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 10px; background: var(--cap); }
-.ptabs a { padding: 10px 14px; font: 600 15px/1 "Archivo", sans-serif; color: var(--ink-dim); text-decoration: none; white-space: nowrap;
+.cover-card img { width: 100%; max-height: 420px; object-fit: contain; border-radius: 0; background: var(--cap); }
+.ptabs a { padding: 10px 14px; font: 600 15px/1 var(--sans); color: var(--ink-dim); text-decoration: none; white-space: nowrap;
   border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .ptabs a:hover { color: var(--ink); }
 .ptabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--orange); }
-.ptabs .n { font: 500 12px/1 "IBM Plex Mono", monospace; color: var(--ink-dim); margin-left: 3px; }
+.ptabs .n { font: 500 12px/1 var(--mono); color: var(--ink-dim); margin-left: 3px; }
 .ptabs .n:empty { display: none; }
 /* A narrow screen: the tabs go on two lines, so each tab shows all of its name. */
 @media (max-width: 560px) { .ptabs { flex-wrap: wrap; overflow-x: visible; } .ptabs a { padding: 10px 10px; } }
 /* The line of what happens now. */
 .pulse { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.pulse .pi { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--plate);
+.pulse .pi { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 0; background: var(--plate);
   border: 1px solid var(--seam); font-size: 14px; color: var(--ink); text-decoration: none; }
 .pulse a.pi:hover { border-color: var(--orange); }
-.pulse .pi i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-dim); flex: none; }
+.pulse .pi i { width: 9px; height: 9px; border-radius: 0; background: var(--ink-dim); flex: none; }
 .pulse .pi.on { background: var(--lcd); color: var(--lcd-ink); border-color: var(--lcd); font-weight: 600; }
 .pulse .pi.on i, .livedot { background: var(--orange); animation: pdpulse 1.6s ease-in-out infinite; }
 .pulse .pi.warn i { background: var(--orange); }
 .pulse .pi.idle i { background: #8f8a80; }
-@keyframes pdpulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,90,31,.6); } 50% { box-shadow: 0 0 0 6px rgba(255,90,31,0); } }
+@keyframes pdpulse { 0%, 100% { } 50% { } }
 @media (prefers-reduced-motion: reduce) { .pulse .pi.on i, .livedot { animation: none; } }
-.livedot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.livedot { display: inline-block; width: 9px; height: 9px; border-radius: 0; margin-right: 8px; vertical-align: 1px; }
 #pStats .row, #homeStats .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 700px) { #pStats .row, #homeStats .row { grid-template-columns: 1fr 1fr; }
   #pStats .row .cell:first-child, #homeStats .row .cell:first-child { grid-column: auto; } }
@@ -337,26 +335,26 @@ body.repo-only .ov { grid-template-columns: minmax(0, 1fr); }
 /* The chart and the materials. */
 .chart svg { display: block; overflow: visible; }
 .chart .grid { stroke: var(--seam); stroke-width: 1; stroke-dasharray: 2 4; }
-.chart .ax { fill: var(--ink-dim); font: 500 11px "IBM Plex Mono", monospace; }
+.chart .ax { fill: var(--ink-dim); font: 500 11px var(--mono); }
 .chart .b-ok { fill: var(--orange); }
 .chart .b-stop { fill: #8f8a80; }
 .chart .b-none { fill: var(--seam); }
 .chart rect:hover { opacity: .8; }
 .legend, .matlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-dim); }
-.legend i, .matlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend i, .matlegend i { display: inline-block; width: 10px; height: 10px; border-radius: 0; margin-right: 6px; vertical-align: -1px; }
 .legend .k-ok { background: var(--orange); }
 .legend .k-stop { background: #8f8a80; }
-.matlegend b { color: var(--ink); font: 600 13px "IBM Plex Mono", monospace; }
-.matbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: var(--cap); margin-top: var(--s2); }
+.matlegend b { color: var(--ink); font: 600 13px var(--mono); }
+.matbar { display: flex; height: 14px; border-radius: 0; overflow: hidden; gap: 2px; background: var(--cap); margin-top: var(--s2); }
 .matbar i { display: block; min-width: 3px; }
 /* The feed. */
 .feed { list-style: none; margin: 0; padding: 0; display: grid; }
-.feed .day { font: 700 11px/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); padding: 14px 0 6px; }
+.feed .day { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); padding: 14px 0 6px; }
 .feed .day:first-child { padding-top: 0; }
 .feed .ev > a, .feed .ev > div { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 8px 6px;
-  border-radius: 8px; color: var(--ink); text-decoration: none; }
+  border-radius: 0; color: var(--ink); text-decoration: none; }
 .feed .ev > a:hover { background: var(--cap); }
-.feed .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; background: var(--seam); }
+.feed .dot { width: 10px; height: 10px; border-radius: 0; margin-top: 5px; background: var(--seam); }
 .feed .ok .dot { background: #1f7a3d; }
 .feed .stop .dot { background: #b3261e; }
 .feed .ready .dot, .feed .slice .dot { background: var(--orange); }
@@ -365,33 +363,33 @@ body.repo-only .ov { grid-template-columns: minmax(0, 1fr); }
 .feed .txt { display: grid; gap: 2px; min-width: 0; }
 .feed strong { font-weight: 600; overflow-wrap: anywhere; }
 .feed .sub, .rigs .sub, .people .sub, .pulls .sub, .mainline .sub { font-size: 13px; color: var(--ink-dim); }
-.feed time { font: 500 12px "IBM Plex Mono", monospace; color: var(--ink-dim); white-space: nowrap; padding-top: 3px; }
+.feed time { font: 500 12px var(--mono); color: var(--ink-dim); white-space: nowrap; padding-top: 3px; }
 /* The side column. */
-.rail-wait { border-color: var(--orange); box-shadow: inset 4px 0 0 var(--orange); }
-.repo { font: 600 14px "IBM Plex Mono", monospace; color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+.rail-wait { border-color: var(--orange); }
+.repo { font: 600 14px var(--mono); color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
 .mainline a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--seam);
-  border-radius: 10px; background: var(--cap); color: var(--ink); text-decoration: none; }
+  border-radius: 0; background: var(--cap); color: var(--ink); text-decoration: none; }
 .mainline a:hover, .pulls a:hover, .rigs a:hover { border-color: var(--orange); }
 .pulls { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
-.pulls a { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 10px; background: var(--cap);
+.pulls a { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 0; background: var(--cap);
   color: var(--ink); text-decoration: none; }
 .pulls .phd { display: flex; justify-content: space-between; gap: 8px; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; }
-.step { font: 600 11px/1 "IBM Plex Mono", monospace; text-align: center; padding: 6px 0 5px; border-radius: 5px; background: var(--plate);
+.step { font: 600 11px/1 var(--mono); text-align: center; padding: 6px 0 5px; border-radius: 0; background: var(--plate);
   color: var(--ink-dim); border: 1px dashed var(--seam); }
 .step.done { background: #1f7a3d; color: #fff; border: 1px solid #1f7a3d; }
 .step.now { background: var(--orange); color: var(--on-orange); border: 1px solid var(--orange); }
 .step.fail { background: #b3261e; color: #fff; border: 1px solid #b3261e; }
 .rigs, .people { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .rigs a { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px;
-  border: 1px solid var(--seam); border-radius: 10px; background: var(--cap); color: var(--ink); text-decoration: none; }
-.rigs .dot { width: 10px; height: 10px; border-radius: 50%; background: #8f8a80; }
+  border: 1px solid var(--seam); border-radius: 0; background: var(--cap); color: var(--ink); text-decoration: none; }
+.rigs .dot { width: 10px; height: 10px; border-radius: 0; background: #8f8a80; }
 .rigs .on .dot { background: var(--orange); animation: pdpulse 1.6s ease-in-out infinite; }
 .rigs .warn .dot { background: #d9a520; }
 .rigs .txt, .people .txt { display: grid; gap: 1px; min-width: 0; }
-.rigs .num { font: 500 12px "IBM Plex Mono", monospace; color: var(--ink-dim); white-space: nowrap; }
+.rigs .num { font: 500 12px var(--mono); color: var(--ink-dim); white-space: nowrap; }
 .rigs a.has-lp { grid-template-columns: auto 1fr auto auto; }
-.rigs .lp { width: 64px; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 4px; display: block; }
+.rigs .lp { width: 64px; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 0; display: block; }
 .people li { display: flex; align-items: center; gap: 10px; }
 .notes-text.clamp { display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
 .notes-text.clamp:empty { display: none; }
@@ -412,11 +410,11 @@ body.repo-only .ov { grid-template-columns: minmax(0, 1fr); }
   .live-tiles .tile strong { font-size: 24px; }
 }
 /* The card People while the owner edits it. */
-.chead button.more { background: none; border: none; min-height: 0; padding: 0; font: 600 14px "Archivo", sans-serif; color: var(--link); cursor: pointer; }
+.chead button.more { background: none; border: none; min-height: 0; padding: 0; font: 600 14px var(--sans); color: var(--link); cursor: pointer; }
 .people.editing li { align-items: flex-start; }
 .people.editing .txt { flex: 1; gap: 6px; }
 .people .rm { font-size: 14px; margin-top: 4px; }
-.people input.github { min-height: 36px; width: 100%; max-width: 220px; font: 14px "IBM Plex Mono", monospace; padding: 0 8px; border-radius: 8px;
+.people input.github { min-height: 36px; width: 100%; max-width: 220px; font: 14px var(--mono); padding: 0 8px; border-radius: 0;
   border: 1px solid var(--seam); background: var(--cap); color: var(--ink); }
 .people label.slice { display: flex; align-items: center; gap: 6px; min-height: 36px; font-size: 14px; cursor: pointer; }
 .people label.slice input { width: 18px; height: 18px; accent-color: var(--orange); }
@@ -428,36 +426,36 @@ body.repo-only .ov { grid-template-columns: minmax(0, 1fr); }
 body:has(#projHead:not([hidden])) #prBack, body:has(#projHead:not([hidden])) #ptBack,
 body:has(#projHead:not([hidden])) #psBack { display: none; }
 /* What changed in the models of a plan. */
-.plans .diffline { font: 500 12.5px/1.4 "IBM Plex Mono", monospace; color: var(--ink); }
+.plans .diffline { font: 500 12.5px/1.4 var(--mono); color: var(--ink); }
 .difflist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .difflist li { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: 10px 12px;
-  border: 1px solid var(--seam); border-radius: 10px; background: var(--cap); }
+  border: 1px solid var(--seam); border-radius: 0; background: var(--cap); }
 .difflist .txt { display: grid; gap: 2px; min-width: 0; }
-.difflist .sub { font: 500 13px/1.4 "IBM Plex Mono", monospace; color: var(--ink-dim); }
+.difflist .sub { font: 500 13px/1.4 var(--mono); color: var(--ink-dim); }
 .difflist button { min-height: 36px; flex: none; }
 /* The prints that are ready to pick up. */
 .rail-pickup { border-color: var(--orange); }
 .pickup { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
 .pickup li { display: flex; align-items: center; gap: 10px; }
-.pickup li a { flex: 1; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 10px;
+.pickup li a { flex: 1; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 0;
   background: var(--cap); color: var(--ink); text-decoration: none; min-width: 0; }
 .pickup li a:hover { border-color: var(--orange); }
 .pickup .sub { font-size: 13px; color: var(--ink-dim); }
 .pickup button { min-height: 40px; flex: none; }
-.qlist .qitem { flex: 1; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 10px; background: var(--cap); min-width: 0; }
+.qlist .qitem { flex: 1; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--seam); border-radius: 0; background: var(--cap); min-width: 0; }
 .qlist .sub { font-size: 13px; color: var(--ink-dim); }
 /* The small pictures of the photos of a print, on its tile. */
 .tile .tphotos { position: absolute; right: var(--s2); bottom: var(--s2); display: flex; align-items: center; gap: 0; }
-.tile .tphotos img { position: static; inset: auto; width: 30px; height: 30px; object-fit: cover; border-radius: 6px; border: 2px solid #f3f1ec;
-  margin-left: -8px; box-shadow: 0 1px 4px rgba(0,0,0,.4); background: #333; }
+.tile .tphotos img { position: static; inset: auto; width: 30px; height: 30px; object-fit: cover; border-radius: 0; border: 2px solid #f3f1ec;
+  margin-left: -8px; background: #333; }
 .tile .tphotos img:first-child { margin-left: 0; }
-.tile .tphotos .more { margin-left: 4px; font: 600 11px/1 "IBM Plex Mono", monospace; color: #f3f1ec; background: rgba(0,0,0,.62);
-  padding: 5px 6px; border-radius: 6px; }
+.tile .tphotos .more { margin-left: 4px; font: 600 11px/1 var(--mono); color: #f3f1ec; background: rgba(0,0,0,.62);
+  padding: 5px 6px; border-radius: 0; }
 /* The small pictures of a print that is ready to pick up: the model and its photos. */
 .pickup li a { grid-template-columns: auto 1fr; column-gap: 10px; }
 .pickup li a strong, .pickup li a .sub { grid-column: 2; }
 .pickup .pthumbs { grid-row: 1 / span 2; display: flex; align-items: center; }
-.pickup .pthumbs img { width: 38px; height: 38px; object-fit: cover; border-radius: 7px; background: var(--lcd); margin-left: -10px;
+.pickup .pthumbs img { width: 38px; height: 38px; object-fit: cover; border-radius: 0; background: var(--lcd); margin-left: -10px;
   border: 2px solid var(--cap); }
 .pickup .pthumbs img:first-child { margin-left: 0; }
 .pickup .pthumbs img.model { object-fit: contain; }
@@ -468,12 +466,12 @@ body:has(#projHead:not([hidden])) #psBack { display: none; }
 .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s4); }
 .doc { display: grid; gap: 4px; align-content: start; min-width: 0; }
 .doc strong { overflow-wrap: anywhere; }
-.doc .sub { font: 500 12.5px/1.4 "IBM Plex Mono", monospace; color: var(--ink-dim); }
-.doc-page { display: grid; place-items: center; aspect-ratio: 1 / 1.414; overflow: hidden; border-radius: 6px; background: #fff;
-  border: 1px solid var(--seam); box-shadow: 0 2px 10px rgba(0,0,0,.28); margin-bottom: 4px; transition: transform .15s, border-color .15s; }
+.doc .sub { font: 500 12.5px/1.4 var(--mono); color: var(--ink-dim); }
+.doc-page { display: grid; place-items: center; aspect-ratio: 1 / 1.414; overflow: hidden; border-radius: 0; background: #fff;
+  border: 1px solid var(--seam); margin-bottom: 4px; transition: transform .15s, border-color .15s; }
 .doc-page:hover { transform: translateY(-2px); border-color: var(--orange); }
 .doc-page img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-.doc-icon { font: 700 18px/1 "Archivo", sans-serif; letter-spacing: .1em; color: #b23a2a; }
+.doc-icon { font: 700 18px/1 var(--sans); letter-spacing: .1em; color: #b23a2a; }
 .doc-links { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: 14px; }
 .doc-links a { color: var(--orange); text-decoration: none; }
 .doc-links a:hover { text-decoration: underline; }
@@ -485,16 +483,16 @@ body:has(#projHead:not([hidden])) #psBack { display: none; }
 }
 
 /* The card of a build that slices: a bar, the steps of the slice run and a clock. */
-.slicing .clock { font: 500 15px/1 "IBM Plex Mono", monospace; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
-.sbar { height: 10px; border-radius: 5px; background: var(--lcd); overflow: hidden; }
-.sbar i { display: block; height: 100%; width: 0; border-radius: 5px; transition: width .8s ease-out;
+.slicing .clock { font: 500 15px/1 var(--mono); color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.sbar { height: 10px; border-radius: 0; background: var(--lcd); overflow: hidden; }
+.sbar i { display: block; height: 100%; width: 0; border-radius: 0; transition: width .8s ease-out;
   background: repeating-linear-gradient(-45deg, var(--orange) 0 10px, color-mix(in srgb, var(--orange) 75%, #fff) 10px 20px);
   background-size: 28px 28px; animation: sbar 1s linear infinite; }
 @keyframes sbar { to { background-position: 28px 0; } }
 @media (prefers-reduced-motion: reduce) { .sbar i { animation: none; } }
 .ssteps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); font-size: 15px; }
 .ssteps li { display: flex; gap: var(--s2); align-items: baseline; }
-.ssteps li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--seam); position: relative; top: 1px; }
+.ssteps li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 0; border: 2px solid var(--seam); position: relative; top: 1px; }
 .ssteps li.done { color: var(--ink-dim); }
 .ssteps li.done::before { background: var(--orange); border-color: var(--orange); }
 .ssteps li.now { font-weight: 700; }
@@ -504,11 +502,11 @@ body:has(#projHead:not([hidden])) #psBack { display: none; }
 
 /* The tab Parts: the 3D view of a part or an assembly, and the cards of the parts in groups. */
 .parts-tab { display: grid; gap: var(--s5); }
-.ptviewer .chead h2 { text-transform: none; letter-spacing: 0; font: 800 22px/1.15 "Archivo", sans-serif; font-stretch: 85%; color: var(--ink); }
+.ptviewer .chead h2 { text-transform: none; letter-spacing: 0; font: 800 22px/1.15 var(--sans); color: var(--ink); }
 .ptkeys { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .ptkeys:empty { display: none; }
 .ptkeys button { min-height: 36px; font-size: 14px; }
-.pt3d { height: min(62vh, 560px); min-height: 300px; border-radius: 10px; background: var(--lcd); overflow: hidden; touch-action: none; overscroll-behavior: contain; }
+.pt3d { height: min(62vh, 560px); min-height: 300px; border-radius: 0; background: var(--lcd); overflow: hidden; touch-action: none; overscroll-behavior: contain; }
 .pt3d canvas { display: block; width: 100%; height: 100%; }
 .ptctl { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); align-items: center; }
 .ptctl label { display: flex; align-items: center; gap: var(--s2); font-size: 14px; color: var(--ink-dim); }
@@ -517,20 +515,20 @@ body:has(#projHead:not([hidden])) #psBack { display: none; }
 .ptctl button { min-height: 36px; font-size: 14px; }
 .ptdesc { margin: 0; white-space: pre-line; }
 .ptitems { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
-.ptitems li { display: inline-flex; align-items: center; gap: var(--s2); padding: 6px 10px; border: 1px solid var(--seam); border-radius: 999px;
+.ptitems li { display: inline-flex; align-items: center; gap: var(--s2); padding: 6px 10px; border: 1px solid var(--seam); border-radius: 0;
   font-size: 14px; cursor: pointer; background: var(--cap); }
-.ptitems li[aria-pressed="true"] { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange) inset; }
-.ptitems .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid rgba(0,0,0,.25); }
+.ptitems li[aria-pressed="true"] { border-color: var(--orange); }
+.ptitems .dot { width: 10px; height: 10px; border-radius: 0; flex: none; border: 1px solid rgba(0,0,0,.25); }
 .ptitems .hw { color: var(--ink-dim); font-size: 12px; }
 .ptgroup { display: grid; gap: var(--s3); }
 .ptgroup + .ptgroup { margin-top: var(--s5); }
 .ptcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s4); }
-.ptcard { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 14px; overflow: hidden; }
+.ptcard { display: grid; grid-template-rows: auto 1fr; background: var(--plate); border: 1px solid var(--seam); border-radius: 0; overflow: hidden; }
 .ptpic { display: block; padding: 0; min-height: 0; border: none; border-radius: 0; background: var(--lcd); aspect-ratio: 4 / 3; cursor: zoom-in; }
 .ptpic img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .ptpic img:not([src]) { visibility: hidden; }
 .ptbody { display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s4); align-content: start; }
-.ptbody h3 { margin: 0; font: 800 19px/1.15 "Archivo", sans-serif; font-stretch: 85%; }
+.ptbody h3 { margin: 0; font: 800 19px/1.15 var(--sans); }
 .ptbody p { margin: 0; }
 .ptbody .ptdesc { font-size: 15px; }
 .ptfacts { font-size: 13px; color: var(--ink-dim); }
@@ -542,10 +540,10 @@ body:has(#projHead:not([hidden])) #psBack { display: none; }
 /* The public view: a line with the state, and a button with the action. */
 .pubrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); justify-content: space-between; }
 .pubstate { margin: 0; display: flex; align-items: center; gap: var(--s2); font-weight: 500; flex: 1 1 16rem; }
-.pubstate .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-dim); flex: none; }
-.pubstate.on .dot { background: var(--live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--live) 25%, transparent); }
+.pubstate .dot { width: 10px; height: 10px; border-radius: 0; background: var(--ink-dim); flex: none; }
+.pubstate.on .dot { background: var(--live); }
 /* The link to the shop page of a material. */
 a.reorder { font-weight: 600; white-space: nowrap; }
 /* The main settings of the slice of a plate, under its facts. */
 .slice-settings { margin-top: var(--s4); }
-.slice-settings h3 { margin: 0 0 var(--s1); font: 700 12px/1 "Archivo", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.slice-settings h3 { margin: 0 0 var(--s1); font: 700 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
