@@ -141,7 +141,7 @@ h1, h2, h3, h4 { font-family: var(--head); }
 .bb-switch summary::-webkit-details-marker { display: none; }
 .bb-switch summary:hover, .bb-switch[open] summary { color: var(--text); }
 .bb-switch summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.bb-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 300px; max-width: calc(100vw - 24px); padding: 6px 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; }
+.bb-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 300px; max-width: calc(100vw - 24px); max-height: calc(100vh - 80px); overflow-y: auto; overscroll-behavior: contain; padding: 6px 0; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; }
 .bb-menu a { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 12px; align-items: center; padding: 8px 14px; color: var(--text); text-decoration: none; }
 .bb-menu a:hover, .bb-menu a:focus-visible { background: var(--bg-soft); color: var(--text); outline: none; }
 .bb-menu .bb-glyph { grid-row: 1 / span 2; width: 34px; height: 26px; display: grid; place-items: center; background: var(--bg-deep); color: var(--text-2); font: 600 12px/1 var(--mono); border-radius: 0; }

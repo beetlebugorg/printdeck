@@ -188,7 +188,6 @@ svg.d .dot { fill: #3b3b3b; }
 svg.d .dot.acc { fill: #e8762b; }
 svg.d .nofill { fill: none; }
 
-@media (max-width: 640px) { .bb-switch summary span:not(.bb-caret), .bb-sep { display: none; } .bb-logo { font-size: 18px; } }
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
   .side { position: static; max-height: none; padding: 8px 0 0; display: none; border-bottom: 2px solid var(--line-strong); }
