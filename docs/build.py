@@ -637,7 +637,7 @@ def page(path, section, title, lede, body, description=None, wide=False, toc=Tru
     </div>
   </details>
   <span class="bb-sep">/</span>
-  <a class="bb-logo" href="{root}"><span class="bb-glyph">pd</span>printdeck</a>
+  <a class="bb-logo" href="{root}"><span class="bb-glyph">pd</span><span class="bb-logo-name">printdeck</span></a>
   <nav class="bb-links" aria-label="Site"><label class="menu-btn bb-keep" for="menu">Contents</label><a href="{PROJECT}">Project page</a><a href="{REPO}">GitHub</a><a href="{REPO}/releases/latest">Download</a><a class="bb-sib" href="https://printdeck.beetlebug.org/">printdeck cloud</a><button class="bb-theme" type="button"></button></nav>
 </div></header>
 <div class="layout">
@@ -1047,7 +1047,7 @@ def privacy_pages():
     </div>
   </details>
   <span class="bb-sep">/</span>
-  <a class="bb-logo" href="/projects"><span class="bb-glyph">pc</span>printdeck cloud</a>
+  <a class="bb-logo" href="/projects"><span class="bb-glyph">pc</span><span class="bb-logo-name">printdeck cloud</span></a>
   <nav class="bb-links" aria-label="Site"><a class="bb-sib" href="https://beetlebug.org/printdeck/">printdeck</a><button class="bb-theme" type="button"></button></nav>
 </div></header>
 <!-- docs/build.py writes this page from PRIVACY.md. Change PRIVACY.md, then run docs/build.py. -->
