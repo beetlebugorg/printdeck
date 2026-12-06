@@ -37,6 +37,8 @@ jobs:
           cp -r lulzbot/stl/pod/fdm lulzbot/stl/pod/resin lulzbot/stl/pod/resin-flat _site/files/pod/
           cp lulzbot/stl/clip.stl _site/files/pod/
 
+      - name: Add the 404 page of the lamplighter
+        run: cp "$GITHUB_WORKSPACE/.github/pages-404.html" "$GITHUB_WORKSPACE/_site/404.html"
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
