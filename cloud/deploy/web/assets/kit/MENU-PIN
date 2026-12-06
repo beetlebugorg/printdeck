@@ -1,0 +1,5 @@
+# The copy of the project menu of the beetlebug site kit (https://beetlebug.org/kit/).
+# The pages load menu.js from their own origin, so the policy script-src 'self' allows it.
+# sync-kit-menu.sh writes the two files and this pin. deploy_test.go checks the SHA-256.
+menu.js 7037b2f85bbc7f7957549b3487fd65df14c5cf6d52522861b29da586fb2b5978
+menu.html ff4f49d70c5f1385c210a76f3e6f622f112f4b2d3425b3772f442ede0511d426
