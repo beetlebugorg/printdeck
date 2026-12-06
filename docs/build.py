@@ -290,19 +290,19 @@ def comment_text(lines):
 CSS = r"""
 /* Tokens, fonts and the header come from kit/bb.css. */
 html { background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--sans); }
+body { margin: 0; background: var(--bg); color: var(--text); font: var(--fs-body)/var(--lh-body) var(--sans); }
 a { color: var(--accent); }
 code, pre, kbd { font-family: var(--mono); }
 code { font-size: .92em; background: var(--bg-soft); padding: 0 .25em; border-radius: 0; }
 pre { background: var(--bg-soft); border-left: 4px solid var(--line-strong); padding: 12px 14px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
 pre code { background: none; padding: 0; font-size: inherit; }
-h1, h2, h3, h4 { font-family: var(--head); letter-spacing: 0; line-height: 1.2; }
-h1 { font-size: clamp(26px, 4vw, 34px); margin: 6px 0 10px; }
-h2 { font-size: 20px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--text); }
-h3 { font-size: 16px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); }
+h1, h2, h3, h4 { font-family: var(--head); letter-spacing: 0; line-height: var(--lh-head); }
+h1 { font-size: var(--fs-h1); margin: 6px 0 10px; }
+h2 { font-size: var(--fs-h2); margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 3px solid var(--text); }
+h3 { font-size: var(--fs-h3); margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); }
 h4 { font-size: 14px; margin: 20px 0 6px; }
-p, li { max-width: 76ch; }
-.doc > p, .doc > ul, .doc > ol { max-width: 76ch; }
+p, li { max-width: var(--measure); }
+.doc > p, .doc > ul, .doc > ol { max-width: var(--measure); }
 li { margin-bottom: 4px; }
 img { max-width: 100%; height: auto; }
 .eyebrow { margin: 0; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
@@ -314,15 +314,15 @@ th { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .08e
 td:first-child { font-family: var(--mono); font-size: 14px; }
 td.q { font: 700 14px var(--mono); white-space: nowrap; width: 3.5rem; }
 td.n { text-align: right; white-space: nowrap; }
-.note { border-left: 6px solid var(--accent); padding: 6px 12px; background: var(--bg-soft); border-radius: 0; max-width: 76ch; }
+.note { border-left: 6px solid var(--accent); padding: 6px 12px; background: var(--bg-soft); border-radius: 0; max-width: var(--measure); }
 
 #menu { display: none; }
 /* The contents button of the header, shown on a phone */
 .menu-btn { display: none; font: 600 13px var(--head); border: 1px solid var(--line-strong); padding: 4px 10px; cursor: pointer; }
 
 /* The sidebar and the page */
-.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: 1260px; margin: 0 auto; padding: 0 16px; }
-.side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 20px 0 32px; font-size: 14px; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 20px 0 32px; margin-left: -10px; font-size: 14px; }
 .side .group { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--text-2); margin: 18px 0 4px; padding-left: 10px; }
 .side a { display: block; padding: 3px 10px; color: var(--text); text-decoration: none; border-left: 3px solid transparent; }
 .side a:hover { background: var(--bg-soft); }
@@ -384,7 +384,7 @@ footer a { color: inherit; }
 .step .num { font: 800 44px/1 var(--mono); color: var(--accent); }
 .step h3 { margin: 4px 0 8px; font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--accent); font-style: italic; }
 .step ol { padding-left: 20px; }
-ol.steps { margin: 0 0 16px; padding-left: 0; list-style: none; counter-reset: step; max-width: 76ch; }
+ol.steps { margin: 0 0 16px; padding-left: 0; list-style: none; counter-reset: step; max-width: var(--measure); }
 ol.steps li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; margin-bottom: 8px; }
 ol.steps li::before { content: counter(step); font: 700 15px var(--mono); color: #fff; background: var(--accent);
   width: 24px; height: 24px; border-radius: 0; display: flex; align-items: center; justify-content: center; }
@@ -434,15 +434,15 @@ ol.steps li::before { content: counter(step); font: 700 15px var(--mono); color:
 .arch .yes { color: var(--accent); font-weight: 700; }
 .arch .no { color: var(--line-strong); }
 .arch .small { font-size: 14px; color: var(--text-2); }
-.arch .box { border-left: 6px solid var(--accent); padding: 8px 14px; margin: 14px 0 18px; background: var(--bg-soft); border-radius: 0; max-width: 76ch; }
+.arch .box { border-left: 6px solid var(--accent); padding: 8px 14px; margin: 14px 0 18px; background: var(--bg-soft); border-radius: 0; max-width: var(--measure); }
 .arch .box.gray { border-left-color: var(--line-strong); }
 .arch .box p:last-child, .arch .box ul:last-child { margin-bottom: 0; }
 .arch code[style] { font-size: 13px !important; }
 .arch figure { margin: 20px 0 26px; padding: 16px; background: #fff; border: 2px solid var(--line-strong); border-radius: 0; overflow-x: auto; }
-.arch figcaption { font-size: 14px; color: #55524e; margin-top: 10px; max-width: 76ch; }
+.arch figcaption { font-size: 14px; color: #55524e; margin-top: 10px; max-width: var(--measure); }
 .arch figcaption b { color: #2a2a2a; font-weight: 600; }
 .arch figcaption code { background: #f0ede8; color: #2a2a2a; }
-.arch-toc { list-style: none; padding: 0; margin: 8px 0 24px; max-width: 76ch; }
+.arch-toc { list-style: none; padding: 0; margin: 8px 0 24px; max-width: var(--measure); }
 .arch-toc li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 16px; padding: 8px 0; border-bottom: 2px solid var(--line-strong); margin: 0; max-width: none; }
 .arch-toc a { font-weight: 600; }
 .arch-toc .d { color: var(--text-2); font-size: 14px; }
@@ -480,7 +480,7 @@ svg.d .nofill { fill: none; }
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; gap: 0; }
-  .side { position: static; max-height: none; padding: 8px 0 0; display: none; border-bottom: 2px solid var(--line-strong); }
+  .side { position: static; max-height: none; padding: 8px 0 0; margin-left: 0; display: none; border-bottom: 2px solid var(--line-strong); }
   #menu:checked ~ .layout .side { display: block; }
   .menu-btn { display: inline-block; }
   .onpage ol { columns: 1; }
