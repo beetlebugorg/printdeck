@@ -56,6 +56,8 @@ the short edge). Fold the stack, and staple it in the fold.
 
 After a change to the UI, run `docs/manual/build.sh`. After a change to the Cura plugin, run
 `docs/cura/build.sh`. After a change to a README or a manual, run `docs/build.py`.
+[Flight Manual](https://beetlebug.org/flight-manual/) then makes the site from `site.fm`:
+`flight-manual serve` shows it on your computer.
 
 ## Hardware
 

@@ -1,0 +1,42 @@
+# The docs site of Printdeck, built by Flight Manual:
+#
+#   flight-manual build -strict _site
+#
+# docs/build.py writes the text of each page from the files of the
+# repository into docs/PATH/index.html. The plugin docs/fm/printdeck.tcl
+# makes each of those files a page of this site, with the menu, the
+# search, and the style of Flight Manual. The manuals, the booklets, and
+# the other files of docs/ are copied as they are.
+format  1
+title   Printdeck
+url     https://beetlebug.org/printdeck/
+description {Printdeck is a Klipper touch deck for 3D printers: a touch screen, its OS, the printdeck program, the Cura plugin, and the apps.}
+repo    https://github.com/beetlebugorg/printdeck
+html    keep
+style   docs/fm/style
+panel   1
+plugins docs/fm/printdeck.tcl
+allow   file
+icons   {docs/fm/favicon.svg}
+image   social/printdeck-social.png
+assets {
+    docs/img                            img
+    docs/kit                            kit
+    docs/site.css                       ""
+    docs/manual                         manual
+    docs/cura                           cura
+    docs/social                         social
+    docs/specs/printdeck-architecture.html specs
+    docs/architecture/printdeck-architecture.pdf architecture
+    lulzbot/stl/slate/fdm               files/slate/fdm
+    lulzbot/stl/slate/resin             files/slate/resin
+    lulzbot/stl/pod/fdm                 files/pod/fdm
+    lulzbot/stl/pod/resin               files/pod/resin
+    lulzbot/stl/pod/resin-flat          files/pod/resin-flat
+    lulzbot/stl/clip.stl                files/pod
+}
+# The plugin gives the pages. The folder docs/fm/ has no Markdown file,
+# so the build adds no page of its own.
+docs    docs/fm
+pages {
+}
