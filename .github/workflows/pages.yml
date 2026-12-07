@@ -38,7 +38,7 @@ jobs:
       # docs/build.py writes the text of the pages into docs/. Flight Manual
       # makes the site from site.fm into _site/: the pages with the menu and
       # the search, the manuals, and the print files of lulzbot/stl/.
-      - uses: beetlebugorg/flight-manual@521dedf354aa6a7d41977e7c3745f638d44a30d4 # v1.0.0-alpha.2
+      - uses: beetlebugorg/flight-manual@ad1afcb17e2c883a9e2aac30bee02f3bed186823 # v1.0.0-alpha.3
         with:
           args: -strict
           check: true

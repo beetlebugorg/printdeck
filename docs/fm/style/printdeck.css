@@ -170,9 +170,3 @@ svg.d .nofill { fill: none; }
 /* The chapters of the manual have their own numbers: no number of the page. */
 .prose .manual h2 { counter-increment: none; }
 .prose .manual h2::before { content: none; }
-/* The name of the site and the links of the header stay on one line. On a
-   phone, the header shows only the first link. */
-.top .wrap { gap: 16px; }
-.top .logo, .top .toplinks a { white-space: nowrap; }
-.top form.search input { width: 11em; }
-@media (max-width: 640px) { .top .toplinks a:not(:first-child) { display: none; } }
