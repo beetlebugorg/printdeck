@@ -17,3 +17,7 @@ os/out/
 
 # Local plans and notes. Specs to keep go in docs/specs/.
 /specs/
+
+# Flight Manual: the site and the cache of the model of the search by meaning.
+_site/
+.fm-cache/

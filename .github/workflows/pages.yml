@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "site.fm"
       - "lulzbot/stl/slate/**"
       - "lulzbot/stl/pod/**"
       - "lulzbot/stl/clip.stl"
@@ -26,16 +27,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # docs/build.py writes the pages of docs/, and printdeck manual the manuals. The print
-      # files of the Slate v4 come from lulzbot/stl/slate/, the files of the pod from
-      # lulzbot/stl/pod/, and the rail clip of the TAZ Workhorse from lulzbot/stl/.
-      - name: Stage the site
-        run: |
-          mkdir -p _site/files/pod _site/files/slate
-          cp -r docs/. _site/
-          cp -r lulzbot/stl/slate/fdm lulzbot/stl/slate/resin _site/files/slate/
-          cp -r lulzbot/stl/pod/fdm lulzbot/stl/pod/resin lulzbot/stl/pod/resin-flat _site/files/pod/
-          cp lulzbot/stl/clip.stl _site/files/pod/
+      # The model of the search by meaning: the build reuses the last one
+      # when the text changes little.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .fm-cache
+          key: fm-cache-${{ github.run_id }}
+          restore-keys: fm-cache-
+
+      # docs/build.py writes the text of the pages into docs/. Flight Manual
+      # makes the site from site.fm into _site/: the pages with the menu and
+      # the search, the manuals, and the print files of lulzbot/stl/.
+      - uses: beetlebugorg/flight-manual@521dedf354aa6a7d41977e7c3745f638d44a30d4 # v1.0.0-alpha.2
+        with:
+          args: -strict
+          check: true
 
       - name: Add the 404 page of the lamplighter
         run: cp "$GITHUB_WORKSPACE/.github/pages-404.html" "$GITHUB_WORKSPACE/_site/404.html"
